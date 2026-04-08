@@ -1,11 +1,12 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token
-from app import bcrypt, db
+from app import bcrypt, get_db
 
 auth_bp = Blueprint('auth', __name__)
 
 @auth_bp.route('/register', methods=['POST'])
 def register():
+    db = get_db()  # 👈
     data = request.get_json()
     
     # Verificar si el usuario ya existe
@@ -29,6 +30,7 @@ def register():
 
 @auth_bp.route('/login', methods=['POST'])
 def login():
+    db = get_db()  # 👈
     data = request.get_json()
     user = db.users.find_one({'email': data['email']})
     
